@@ -1,4 +1,5 @@
-;; ;; ;; jbb macros ;; ;; ;;
+;; ;; ;; jbb macros ;; ;; ;;  -*- lexical-binding: t; -*-
+
 ;;  How to store macros here:
 ;;    use F3, then F4 to record the macro
 ;;    M-x name-last-kbd-macro

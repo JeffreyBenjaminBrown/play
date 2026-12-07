@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; Added by Package.el.  This must come before configurations of
 ;; installed packages.  Don't delete this line.  If you don't want it,
 ;; just comment it out by adding a semicolon to the start of the line.
@@ -87,12 +88,6 @@
 (add-hook 'org-mode-hook #'yas-minor-mode)
 ;; (yas-global-mode t)
 (global-set-key (kbd "C-c y") 'yas-insert-snippet)
-
-(defun org-hide-source-block-delimiters ()
-  "Hide #+begin-src / #+end-src lines."
-  (interactive)
-  (hide-lines-matching (rx line-start (zero-or-more " ") "#+" (or "begin" "end") "_src")))
-(global-set-key (kbd "C-c h") 'org-hide-source-block-delimiters)
 
 ;; Prevent align-regexp from using tabs
 ;; https://stackoverflow.com/a/25164056/916142
@@ -244,17 +239,17 @@
       ;; disable because it conflicts with my assignment for smart-hungry-delete-forward-char
       nil)))
 
-(defun jbb-org-open-at-point ()
-  (interactive) ;; _event is ignored
-  (if ;; This if-else clause testing the major mode is basically unnecessary,
-      ;; because `jbb-org-open-at-point`
-      ;; will only be called via the shortcut defined next,
-      ;; which is only available from org-mode.
-      (equal "org-mode" (symbol-name major-mode))
-      (progn (call-interactively 'org-open-at-point)
-	     (delete-other-windows))
-    (message ("jbb-org-open-at-point does nothing outside of org-mode."))
-))
+;; (defun jbb-org-open-at-point ()
+;;   (interactive) ;; _event is ignored
+;;   (if ;; This if-else clause testing the major mode is basically unnecessary,
+;;       ;; because `jbb-org-open-at-point`
+;;       ;; will only be called via the shortcut defined next,
+;;       ;; which is only available from org-mode.
+;;       (equal "org-mode" (symbol-name major-mode))
+;;       (progn (call-interactively 'org-open-at-point)
+;; 	     (delete-other-windows))
+;;     (message ("jbb-org-open-at-point does nothing outside of org-mode."))
+;; ))
 
 (eval-after-load "dired"
   ;; In dired-mode, this lets you use "F" to open all marked files.
@@ -270,9 +265,9 @@
        (mapc 'find-file (dired-get-marked-files nil arg))
        )))
 
-(define-key org-mode-map (kbd "C-c C-o")   'jbb-org-open-at-point)
-( define-key ;; TODO : Why does this only work for slow clicks?
-  org-mode-map [mouse-1] 'jbb-org-open-at-point)
+;; (define-key org-mode-map (kbd "C-c C-o")   'jbb-org-open-at-point)
+;; ( define-key ;; TODO : Why does this only work for slow clicks?
+;;   org-mode-map [mouse-1] 'jbb-org-open-at-point)
 
 ;; volatile highlights: highlight kills, undos, etc.
 (volatile-highlights-mode t)
@@ -479,7 +474,7 @@
 
 (menu-bar-mode -1) ;; Whether to show it. (t for true, -1 for nil.)
 
-(load-file ".emacs.d/functions.el")
+(load-file "~/.emacs.d/functions.el")
 
 (setq org-id-link-to-org-use-id 't)
 ;; C-c n l = org-store-link
