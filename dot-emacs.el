@@ -489,3 +489,9 @@
 
 (setq ;; Emacs defaults tags-case-fold-search to default, which inherits case-fold-search=t, which causes it toignore case in TAGS files. This changes that.
  tags-case-fold-search nil)
+;; haskell-mode's interactive-haskell-mode binds M-. to a command that,
+;; with no GHCi session, writes a TAGS file beside the buffer (via
+;; hasktags) and swaps it in, prompting "Keep current list of tags
+;; tables also?". Use plain xref, with the project's TAGS, instead.
+(with-eval-after-load 'haskell
+  (define-key interactive-haskell-mode-map (kbd "M-.") nil))
