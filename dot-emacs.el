@@ -438,3 +438,16 @@
 (add-hook 'find-file-hook #'jbb-visit-nearest-tags-table)
 ;; Never ask "Keep current list of tags tables also?": each file has its own.
 (setq tags-add-tables nil)
+
+;; Language servers, through Eglot: M-. by scope rather than by name,
+;; M-? for references, the type at point, eglot-rename.
+;; haskell-language-server and rust-analyzer come from nix-jbb's
+;; packages.nix. In a buffer Eglot manages, its M-. comes before TAGS;
+;; TAGS still serves elisp, and any file Eglot doesn't manage.
+(add-hook 'haskell-mode-hook #'eglot-ensure)
+(add-hook 'rust-mode-hook #'eglot-ensure)
+;; rust-analyzer builds into target/rust-analyzer, not target/. skg's
+;; target/ is shared with its container, whose cargo (another rustc)
+;; would otherwise rebuild everything after each rust-analyzer check.
+(setq-default eglot-workspace-configuration
+              '(:rust-analyzer (:cargo (:targetDir t))))
