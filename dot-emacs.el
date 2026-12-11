@@ -425,3 +425,16 @@
 ;; tables also?". Use plain xref, with the project's TAGS, instead.
 (with-eval-after-load 'haskell
   (define-key interactive-haskell-mode-map (kbd "M-.") nil))
+
+;; M-. goes through xref, whose etags backend answers only once a tags
+;; table is visited; before that M-. fails with "no applicable method
+;; ... xref-backend-definitions nil". So each file visits, for itself,
+;; the TAGS of the nearest folder above it that has one (in skg, the
+;; one bash/etags-rebuild.sh writes at the repo's root).
+(defun jbb-visit-nearest-tags-table ()
+  (let ((dir (locate-dominating-file default-directory "TAGS")))
+    (when dir
+      (visit-tags-table (expand-file-name "TAGS" dir) t))))
+(add-hook 'find-file-hook #'jbb-visit-nearest-tags-table)
+;; Never ask "Keep current list of tags tables also?": each file has its own.
+(setq tags-add-tables nil)
