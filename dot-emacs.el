@@ -278,79 +278,11 @@
 ;; (vhl/define-extension 'undo-tree 'undo-tree-yank 'undo-tree-move)
 ;; (vhl/install-extension 'undo-tree)
 
-(setq org-roam-db-location "/home/jeff/org-roam/org-roam.db")
-(use-package org-roam
-  :ensure t
-  :hook (after-init . org-roam-mode)
-  :custom (org-roam-directory "/home/jeff/org-roam") )
-(setq org-roam-v2-ack t) ;; indicates I migrated
-
-(org-roam-db-autosync-mode)
-
-(defalias 'visit-link-from-diff-and-show-backlinks
-  ;; From magit, if the cursor is on a link ID,
-  ;; this will visit said link and reveal its backlinks.
-   (kmacro "C-r : <return> C-SPC C-s ] <return> C-b M-w M-b M-x o r g - i d - g o <tab> <return> C-y <return> C-c n b") )
-
 ;; TODO: A lot of global-set-key commands in this file use the wrong syntax,
 ;; omitting the # symbol. This way works.
 ;; (So does the lambda expression way, but it's needlessly verbose.)
 (global-set-key (kbd "C-c C-l") #'org-insert-link)
 (global-set-key (kbd "C-c n l") #'org-store-link)
-(global-set-key (kbd "C-c n f") #'org-roam-node-find)
-(global-set-key (kbd "C-c n i") #'org-roam-node-insert) ;; insert a *link*
-(global-set-key (kbd "C-c n d") #'org-roam-db-sync) ;; update the db
-(global-set-key (kbd "C-c n b") #'org-roam-buffer-toggle) ;; show backlinks
-
-(setq org-roam-capture-templates
-      '( ("u" "public" plain "%?"
-          :if-new (file+head "public/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ("i" "personal-ish" plain "%?"
-          :if-new (file+head "personal-ish/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ("m" "personal-most" plain "%?"
-          :if-new (file+head "personal-most/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ("p" "personal-proc" plain "%?"
-          :if-new (file+head "personal-proc/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ("C" "by-claude" plain "%?"
-          :if-new (file+head "claude/${slug}.org"
-                             "#+title: ${title}\njeff-made: true\n")
-          :unnarrowed t)
-	 ("d" "deciduous" plain "%?"
-          :if-new (file+head "deciduous/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ("M" "mincit" plain "%?"
-          :if-new (file+head "mincit/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ("f" "ofiscal" plain "%?"
-          :if-new (file+head "ofiscal/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ( ;; DEPRECATED, but indexing requires a passage like this.
-          "r" "personal" plain "%?"
-          :if-new (file+head "personal/${slug}.org"
-                             "#+title: ${title}\n")
-          :unnarrowed t)
-	 ))
-
-(progn
-  (defun jbb-warn-if-personal ()
-    (when (and buffer-file-name
-               (string-prefix-p
-                (file-truename "/home/jeff/org-roam/personal/")
-                (file-truename buffer-file-name)))
-      ;; (message "File from personal/. Consider recategorizing.")
-      (read-key "File from personal/. Consider recategorizing. (press any key)")))
-  (add-hook 'find-file-hook #'jbb-warn-if-personal))
 
 ;; makes debugging easier. josh suggests
 (add-hook 'after-init-hook '(lambda () (setq debug-on-error t)))
@@ -381,7 +313,6 @@
  '(org-cycle-hide-block-startup t)
  '(org-edit-src-content-indentation 0)
  '(org-fontify-done-headline nil)
- '(org-roam-db-autosync-mode t)
  '(org-src-window-setup 'current-window) ;; This way `C-c '` (org-edit-special) in org-mode on a code block opens the code-edit window full-screen rather than splitting the frame.
  '(org-startup-folded t)
  '(org-todo-keywords '((sequence "TODO" "ONGOING" "AWAITS" "DONE")))
@@ -390,7 +321,7 @@
      ("melpa" . "http://melpa.org/packages/")
      ("melpa-stable" . "http://stable.melpa.org/packages/")))
  '(package-selected-packages
-   '(erlang org-roam undo-tree scala-mode python-mode org nix-mode markdown-mode magit intero hide-lines csv-mode auctex))
+   '(erlang undo-tree scala-mode python-mode org nix-mode markdown-mode magit intero hide-lines csv-mode auctex))
  '(safe-local-variable-values
    '((org-src-preserve-indentation)
      (eval require 'ox-texinfo+ nil t)
@@ -482,7 +413,6 @@
 ;; t gives me properties when I run org-store-link.
 ;; 'use-existing creates no properties drawers when I need
 ;; -- when running `C-c n l` (org-store-link)
-  ;; controls creation of properties drawers under org-roam nodes
 
 (global-unset-key [M-wheel-up])
 (global-unset-key [M-wheel-down])
